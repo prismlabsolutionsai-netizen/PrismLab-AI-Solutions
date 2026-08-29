@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState } from 'react';
 import { STACK_LAYERS } from '../data/siteData';
 import { Layers, CheckCircle2, Cpu, ArrowDown } from 'lucide-react';

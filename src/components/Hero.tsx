@@ -1,3 +1,5 @@
+"use client";
+
 import React from 'react';
 import { ArrowRight, Sparkles } from 'lucide-react';
 import { COMPANY_INFO } from '../data/siteData';

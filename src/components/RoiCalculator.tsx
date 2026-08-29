@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState, useMemo } from 'react';
 import { Calculator, ArrowRight, DollarSign, Clock, Zap, TrendingUp, CheckCircle, Shield } from 'lucide-react';
 

@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState } from 'react';
 import { CAPABILITY_CARDS } from '../data/siteData';
 import { Sparkles, Workflow, Bot, Gauge, ArrowRight, Check } from 'lucide-react';

@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState, useEffect } from 'react';
 import { NAV_ITEMS, COMPANY_INFO } from '../data/siteData';
 import { Menu, X, ArrowRight, ExternalLink } from 'lucide-react';

@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState } from 'react';
 import { COMPARISON_SCENARIOS } from '../data/siteData';
 import {

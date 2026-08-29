@@ -1,3 +1,5 @@
+"use client";
+
 import React, { useState } from 'react';
 import { PROCESS_STEPS } from '../data/siteData';
 import { CheckCircle2, ChevronRight, Layers, Sparkles } from 'lucide-react';

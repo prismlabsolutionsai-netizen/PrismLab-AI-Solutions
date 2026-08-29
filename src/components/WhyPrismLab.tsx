@@ -1,3 +1,5 @@
+"use client";
+
 import React from 'react';
 import { DIFFERENTIATORS } from '../data/siteData';
 import { Target, FastForward, Layers, Sparkle, ShieldCheck } from 'lucide-react';
