@@ -1,0 +1,6 @@
+{
+  "name": "Prism Lab",
+  "description": "Modern AI solutions, intelligent agents, and automation engineering studio portfolio.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
