@@ -1,8 +1,9 @@
 "use client";
 
 import React from 'react';
+import Link from 'next/link';
 import { COMPANY_INFO, NAV_ITEMS } from '../data/siteData';
-import { ExternalLink, Mail, ArrowUp } from 'lucide-react';
+import { ExternalLink, Mail, ArrowUp, Shield } from 'lucide-react';
 import { PrismLogo } from './PrismLogo';
 
 export const Footer: React.FC = () => {
@@ -96,7 +97,7 @@ export const Footer: React.FC = () => {
           <div>
             &copy; {COMPANY_INFO.copyrightYear} {COMPANY_INFO.name}. All rights reserved.
           </div>
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-4 sm:gap-6 flex-wrap">
             <a href="#about" className="hover:text-violet-700 transition-colors font-medium">About Studio</a>
             <a href="#contact" className="hover:text-violet-700 transition-colors font-medium">Start a Project</a>
             <a
@@ -108,6 +109,13 @@ export const Footer: React.FC = () => {
               <span>LinkedIn</span>
               <ExternalLink className="w-2.5 h-2.5" />
             </a>
+            <Link
+              href="/admin"
+              className="hover:text-violet-700 transition-colors flex items-center gap-1 font-medium text-slate-500 hover:text-slate-900 bg-purple-50/80 hover:bg-purple-100 px-2.5 py-1 rounded-lg border border-purple-200"
+            >
+              <Shield className="w-3 h-3 text-violet-600" />
+              <span>Admin Portal</span>
+            </Link>
           </div>
         </div>
 

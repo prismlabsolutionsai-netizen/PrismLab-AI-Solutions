@@ -15,6 +15,7 @@ import {
   Cpu,
 } from 'lucide-react';
 import { COMPANY_INFO } from '../data/siteData';
+import { adminStore } from '../lib/adminStore';
 
 interface WorkflowTemplate {
   id: string;
@@ -116,11 +117,24 @@ export const InteractiveAuditor: React.FC = () => {
     setTimeout(() => {
       setIsGenerating(false);
       setAuditSubmitted(true);
-      setGeneratedBlueprint({
+      const blueprint = {
         summary: `Automated Pipeline for ${teamDept}: Direct ingestion pipeline bypassing manual spreadsheet consolidation with real-time verification and auto-dispatch.`,
         stack: ['Webhook / Event Trigger', 'Specialized LLM Intent Extractor', 'Secure REST API Bridge', 'Automated Audit Log'],
         timeframe: 'Estimated 2–3 weeks deployment',
         expectedGain: '70–85% reduction in repetitive manual processing hours',
+      };
+      setGeneratedBlueprint(blueprint);
+
+      // Save into admin store for lead tracking
+      adminStore.addAudit({
+        templateId: `custom-${teamDept.toLowerCase().replace(/\s+/g, '-')}`,
+        templateName: `Custom Pipeline: ${teamDept}`,
+        businessImpact: blueprint.summary,
+        estimatedRoiMultiplier: '4.8x',
+        turnaroundTime: blueprint.timeframe,
+        clientName: `Simulator User (${teamDept})`,
+        clientEmail: 'Inquiry Pending',
+        status: 'Pending Review',
       });
     }, 900);
   };

@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { COMPANY_INFO } from '../data/siteData';
 import { Mail, Copy, Check, Send, ArrowRight, Sparkles } from 'lucide-react';
 import { ContactFormData } from '../types';
+import { adminStore } from '../lib/adminStore';
 
 export const ContactSection: React.FC = () => {
   const [formData, setFormData] = useState<ContactFormData>({
@@ -28,6 +29,18 @@ export const ContactSection: React.FC = () => {
     e.preventDefault();
     setIsSubmitted(true);
     
+    // Save to local administrative pipeline
+    adminStore.addLead({
+      name: formData.name || 'Website Inquirer',
+      email: formData.email,
+      company: formData.company || 'Direct Web Lead',
+      projectType: formData.projectType,
+      timeline: formData.timeline,
+      message: formData.message,
+      status: 'New',
+      estimatedValue: 12500,
+    });
+
     // Construct rich mailto link
     const subject = encodeURIComponent(`Prism Lab Project Request: ${formData.projectType} (${formData.company || formData.name || 'New Client'})`);
     const body = encodeURIComponent(
